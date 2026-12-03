@@ -4817,7 +4817,7 @@ func TestTransformDriverWithAdditionalConfig(t *testing.T) {
 				Env: []corev1.EnvVar{
 					{
 						Name:  "DRIVER_CONFIG_DIGEST",
-						Value: "3947386415",
+						Value: "963428473",
 					},
 				},
 			}).WithInitContainer(corev1.Container{
@@ -4827,7 +4827,7 @@ func TestTransformDriverWithAdditionalConfig(t *testing.T) {
 				Env: []corev1.EnvVar{
 					{
 						Name:  "DRIVER_CONFIG_DIGEST",
-						Value: "3947386415",
+						Value: "963428473",
 					},
 				},
 			}).WithVolume(corev1.Volume{
@@ -4897,7 +4897,7 @@ func TestTransformDriverWithAdditionalConfig(t *testing.T) {
 				Env: []corev1.EnvVar{
 					{
 						Name:  "DRIVER_CONFIG_DIGEST",
-						Value: "203563914",
+						Value: "2050622367",
 					},
 				},
 			}).WithInitContainer(corev1.Container{
@@ -4907,7 +4907,7 @@ func TestTransformDriverWithAdditionalConfig(t *testing.T) {
 				Env: []corev1.EnvVar{
 					{
 						Name:  "DRIVER_CONFIG_DIGEST",
-						Value: "203563914",
+						Value: "2050622367",
 					},
 				},
 			}).WithVolume(corev1.Volume{

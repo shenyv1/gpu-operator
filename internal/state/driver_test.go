@@ -622,6 +622,34 @@ func TestDriverAdditionalConfigs(t *testing.T) {
 	require.Equal(t, string(o), actual)
 }
 
+func TestDriverConfigDigestAcrossVolumeRename(t *testing.T) {
+	for _, fixedName := range []string{consts.RepoConfigVolumeName, consts.CertConfigVolumeName, consts.KernelModuleConfigVolumeName} {
+		t.Run(fixedName, func(t *testing.T) {
+			data := getMinimalDriverRenderData()
+			const source = "user-driver-config"
+			configs := &additionalConfigs{
+				Volumes: []corev1.Volume{
+					createConfigMapVolume(source, source, nil),
+					createConfigMapVolume("trusted-ca", "proxy-ca", nil),
+				},
+				VolumeMounts: []corev1.VolumeMount{
+					{Name: source, MountPath: "/drivers/config"},
+					{Name: "trusted-ca", MountPath: "/etc/trust"},
+				},
+			}
+			data.AdditionalConfigs = configs
+			// Older operators used the ConfigMap name for both the volume and its mount.
+			oldDigest := data.ConfigDigest()
+			configs.Volumes[0].Name = fixedName
+			configs.VolumeMounts[0].Name = fixedName
+			require.Equal(t, oldDigest, data.ConfigDigest())
+
+			configs.Volumes[0].ConfigMap.Name = "another-config"
+			require.NotEqual(t, oldDigest, data.ConfigDigest())
+		})
+	}
+}
+
 func TestDriverConfigMapVolumeNames(t *testing.T) {
 	longName := strings.Repeat("a", 64)
 	configMaps := map[string]struct {

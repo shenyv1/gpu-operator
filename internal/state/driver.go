@@ -874,7 +874,7 @@ func buildDriverInstallConfig(data *driverRenderData) *driverconfig.DriverInstal
 	}
 
 	if data.AdditionalConfigs != nil {
-		config.AdditionalVolumeMounts = driverconfig.ExtractVolumeMounts(data.AdditionalConfigs.VolumeMounts)
+		config.AdditionalVolumeMounts = driverconfig.ExtractVolumeMounts(data.AdditionalConfigs.VolumeMounts, data.AdditionalConfigs.Volumes)
 		config.AdditionalVolumes = driverconfig.ExtractVolumes(data.AdditionalConfigs.Volumes)
 	}
 

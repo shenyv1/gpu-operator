@@ -2761,7 +2761,7 @@ func extractDriverInstallConfig(podSpec *corev1.PodSpec) *driverconfig.DriverIns
 					config.SecretEnvSource = ef.SecretRef.Name
 				}
 			}
-			config.AdditionalVolumeMounts = driverconfig.ExtractVolumeMounts(c.VolumeMounts)
+			config.AdditionalVolumeMounts = driverconfig.ExtractVolumeMounts(c.VolumeMounts, podSpec.Volumes)
 		case "nvidia-peermem-ctr":
 			config.PeermemImage = c.Image
 			config.GPUDirectRDMAEnabled = true
